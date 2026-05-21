@@ -1,0 +1,9 @@
+flask
+pymupdf
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+numpy
+gunicorn
+beautifulsoup4
+requests
+duckduckgo_search

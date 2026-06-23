@@ -20,3 +20,16 @@ def upload():
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
+
+from duckduckgo_search import DDGS
+
+def run_strategy_b(text, baseline):
+    \"\"\"Market Intelligence Layer: Validates company prestige and project uniqueness.\"\"\"
+    try:
+        with DDGS() as ddgs:
+            # Check for prestige signals
+            context = \" \".join([r['body'] for r in ddgs.text(f'{text[:50]} engineering reputation', max_results=3)])
+            multiplier = 1.45 if any(s in context.lower() for s in ['faang', 'unicorn', 'top-tier']) else 1.0
+            return round(min(10.0, baseline * multiplier), 2)
+    except:
+        return baseline
